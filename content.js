@@ -68,12 +68,26 @@ function hideAllShorts() {
   hideShortsBarinChannels();
 }
 
+let pending = false;
+
+function scheduleHideAllShorts() {
+  if (pending) {
+    return;
+  }
+  pending = true;
+  setTimeout(() => {
+    pending = false;
+    hideAllShorts();
+  }, 100);
+}
+
+
 // Run once in the case the page already has Shorts visible when the script is loaded
 hideAllShorts();
 
 // Run again whenever YouTube adds or changes elements on the page
 const observer = new MutationObserver(() => {
-  hideAllShorts();
+  scheduleHideAllShorts();
 });
 
 observer.observe(document.body, { childList: true, subtree: true });
