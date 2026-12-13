@@ -59,22 +59,21 @@ function redirectShorts() {
   }
 }
 
-// Run once in the case the page already has Shorts visible when the script is loaded
-redirectShorts();
-hideShortsShelves();
-hideShortsTab();
-hideShortsinSearchResults();
-hideShortsTabinChannels();
-hideShortsBarinChannels();
-
-// Run again whenever YouTube adds or changes elements on the page
-const observer = new MutationObserver(() => {
+function hideAllShorts() {
   redirectShorts();
   hideShortsShelves();
   hideShortsTab();
   hideShortsinSearchResults();
   hideShortsTabinChannels();
   hideShortsBarinChannels();
+}
+
+// Run once in the case the page already has Shorts visible when the script is loaded
+hideAllShorts();
+
+// Run again whenever YouTube adds or changes elements on the page
+const observer = new MutationObserver(() => {
+  hideAllShorts();
 });
 
 observer.observe(document.body, { childList: true, subtree: true });
