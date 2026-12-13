@@ -21,14 +21,47 @@ function hideShortsTab() {
   });
 }
 
-// Run once in the case the page already has Shorts shelves or a Shorts tab when the script is loaded
+function hideShortsinSearchResults() {
+  const links = document.querySelectorAll('a[href^="/shorts"]');
+
+  links.forEach((link) => {
+    const shelf = link.closest("grid-shelf-view-model");
+    if (shelf) {
+      shelf.style.display = "none";
+    }
+  });
+}
+
+function hideShortsTabinChannels() {
+  const tabs = document.querySelectorAll('yt-tab-shape[tab-title="Shorts"]');
+
+  tabs.forEach((tab) => {
+    tab.style.display = "none";
+  });
+}
+
+function hideShortsBarinChannels() {
+  const shelves = document.querySelectorAll("ytd-reel-shelf-renderer");
+
+  shelves.forEach((shelf) => {
+    shelf.style.display = "none";
+  });
+}
+
+// Run once in the case the page already has Shorts visible when the script is loaded
 hideShortsShelves();
 hideShortsTab();
+hideShortsinSearchResults();
+hideShortsTabinChannels();
+hideShortsBarinChannels();
 
 // Run again whenever YouTube adds or changes elements on the page
 const observer = new MutationObserver(() => {
   hideShortsShelves();
   hideShortsTab();
+  hideShortsinSearchResults();
+  hideShortsTabinChannels();
+  hideShortsBarinChannels();
 });
 
 observer.observe(document.body, { childList: true, subtree: true });
