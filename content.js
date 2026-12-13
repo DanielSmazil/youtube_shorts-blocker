@@ -48,7 +48,19 @@ function hideShortsBarinChannels() {
   });
 }
 
+function redirectShorts() {
+  const path = window.location.pathname;
+
+  if (path.startsWith("/shorts/")) {
+    const videoId = path.split("/")[2];
+    if (videoId) {
+      window.location.replace("https://www.youtube.com/watch?v=" + videoId);
+    }
+  }
+}
+
 // Run once in the case the page already has Shorts visible when the script is loaded
+redirectShorts();
 hideShortsShelves();
 hideShortsTab();
 hideShortsinSearchResults();
@@ -57,6 +69,7 @@ hideShortsBarinChannels();
 
 // Run again whenever YouTube adds or changes elements on the page
 const observer = new MutationObserver(() => {
+  redirectShorts();
   hideShortsShelves();
   hideShortsTab();
   hideShortsinSearchResults();
